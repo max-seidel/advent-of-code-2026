@@ -1,0 +1,10 @@
+# Puzzle inputs are private and should not be pushed.
+day_*/input.txt
+day_*/test_input.txt
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local editor settings
+.vscode/
