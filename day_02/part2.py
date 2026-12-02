@@ -5,11 +5,10 @@ from typing import Any
 
 def solve(input_data: str) -> Any:
     counts = {c: input_data.count(c) for c in "roygbv"}
-    best_order = "rvbgyo"
     
     distance = 0
-    for c in best_order:
-        distance += counts[c] * 6
+    for color, count in counts.items():
+        distance += count * 6
     distance -= 5
     return distance
 

@@ -10,10 +10,9 @@ def solve(input_data: str) -> Any:
     distance = 0
     for i in range(len(input_data)):
         next_col = input_data[i]
-        order_starting_from_current = color_order[color_order.find(current_col)+1:]
-        order_ending_at_next = order_starting_from_current[:order_starting_from_current.find(next_col)+1]
         #print(f"Current: {current_col}, Next: {next_col}, Order: {order_starting_from_current}, Ending at next: {order_ending_at_next}")
-        distance += len(order_ending_at_next)
+        start_index = color_order.find(current_col)+1
+        distance += color_order.find(next_col, start_index)+1 - start_index
         current_col = next_col
     
     return distance
