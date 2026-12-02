@@ -4,7 +4,14 @@ from typing import Any
 
 
 def solve(input_data: str) -> Any:
-    return 0
+    counts = {c: input_data.count(c) for c in "roygbv"}
+    best_order = "rvbgyo"
+    
+    distance = 0
+    for c in best_order:
+        distance += counts[c] * 6
+    distance -= 5
+    return distance
 
 
 def main() -> None:
