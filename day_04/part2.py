@@ -3,8 +3,34 @@ from pathlib import Path
 from typing import Any
 
 
+def get_reprint_cost(barcode: str) -> int:
+    barcode = list(barcode)
+    for instruction_count in range(1, len(barcode)):
+        is_possible = True
+        instructions = ["_"] * instruction_count
+        current_instruction_index = 0
+        for i, char in enumerate(barcode):
+            current_instruction_index = i % instruction_count
+            
+            if char == "?":
+                continue
+            if instructions[current_instruction_index] == "_":
+                instructions[current_instruction_index] = char
+                continue
+            if instructions[current_instruction_index] == char:
+                continue
+            
+            is_possible = False
+            break
+        
+        if is_possible:
+            return instruction_count
+        
+    return len(barcode)
+
+
 def solve(input_data: str) -> Any:
-    return 0
+    return get_reprint_cost("".join(input_data.splitlines()))
 
 
 def main() -> None:
