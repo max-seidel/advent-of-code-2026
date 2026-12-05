@@ -21,7 +21,7 @@ def perform_instruction_on(current_value: int, instruction: str) -> int:
     return next_value if next_value < 10000 else current_value
 
 
-def iter_compute_instructions_to_depth(available_instructions: str, max_depth: int) -> None:
+def iter_compute_instructions_to_depth(available_instructions: List[str], max_depth: int) -> None:
     recipies = set()
     
     queue = [0]
