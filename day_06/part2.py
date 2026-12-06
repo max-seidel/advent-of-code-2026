@@ -66,8 +66,11 @@ def get_path(graph: Graph, from_vertex: int, to_vertex: int) -> List[int]:
     return []
 
 
-def get_coordinates(graph: Graph, for_vertices: List[int]) -> Dict[int, Vector2]:
+def get_coordinates(graph: Graph, for_vertices: List[int], start_corner_index: int = 0) -> Dict[int, Vector2]:
     corners = get_vertices_below_degree(graph, 3) # Assume 4
+    start_corner = corners[start_corner_index]
+    corners.pop(start_corner_index)
+    corners.insert(0, start_corner)
     origin_corner = corners[0]
     to_other_corners_paths = [get_path(graph, origin_corner, other_corner) for other_corner in corners[1:]]
     to_other_corners_paths.remove(max(to_other_corners_paths)) # Remove far corner, remaining
@@ -104,34 +107,32 @@ def get_coordinates(graph: Graph, for_vertices: List[int]) -> Dict[int, Vector2]
 
 def solve(input_data: str) -> Any:
     graph: Graph = get_graph(input_data)
-    relative_coordinates: Dict[int, Vector2] = get_coordinates(graph, [1, 2, 3, 2026])
-    coords = [relative_coordinates[i] for i in [1, 2, 3, 2026]]
-    print(f"reltative_coords = {coords}")
-    
-    t0, t1, t2 = Vector2(47, 30), Vector2(29, 59), Vector2(56, 35)
-    # t0, t1, t2 = Vector2(11, 20), Vector2(10, 22), Vector2(12, 20)
-    
-    # rotation = Vector2(1, 0).angle_to(t1 - t0)
-    translation = t0 - coords[0]
-    
-    for _ in range(3):
-        new_coords = [coord.rotated_90() + translation for coord in coords]
-        if t1 == new_coords[1]:
-            print("success")
-            coords = new_coords
-            break
-        coords = [coord.rotated_90() for coord in coords]
-    print(f"transformed = {coords}")
-    
-    #print(f"rotation {rotation/tau}: {coords}")
-    
-    is_flipped = (t2 - coords[0]).dot(coords[2] - coords[0]) < 0
-    print("is flipped: ", is_flipped)
-    
-    #if is_flipped:
-    #    coords = [(coord - t0).reflect(t1 - t0) for coord in coords]
-    
-    return coords[-1]
+    search_id = 7
+    for swap in [True, False]:
+        for start_corner in range(4):
+            # relative_coordinates: Dict[int, Vector2] = get_coordinates(graph, [1, 2, 3, search_id])
+            relative_coordinates: Dict[int, Vector2] = get_coordinates(graph, list(range(1, len(graph)+1)), start_corner)
+            if swap:
+                relative_coordinates = {num: Vector2(c.y, c.x) for num, c in relative_coordinates.items()}
+            reversed_coords = {coord: num for num, coord in relative_coordinates.items()}
+            coords = [relative_coordinates[i] for i in [1, 2, 3, search_id]]
+            print(f"reltative_coords = {reversed_coords}")
+
+            # t0, t1, t2 = Vector2(47, 30), Vector2(29, 59), Vector2(56, 35)
+            t0, t1, t2 = Vector2(11, 20), Vector2(10, 22), Vector2(12, 20)
+
+            rotation = (coords[1] - coords[0]).angle_to(t1 - t0)
+            translation = t0 - coords[0]
+
+            coords = [coord.rotated(rotation) for coord in coords]
+
+            correct_orrientation = (t2 - t1).dot(coords[2] - coords[1]) <= 0.0
+            # if not correct_orrientation:
+            #     continue
+
+            coords = [coord + translation for coord in coords]
+
+            print(correct_orrientation, coords[-1])
 
 
 def main() -> None:

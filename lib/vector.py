@@ -98,6 +98,9 @@ class Vector2:
 
     def reflect(self, normal: Vector2) -> Vector2:
         return 2.0 * normal * self.dot(normal) - self
+    
+    def __hash__(self):
+        return hash(self.x) + self.y
 
     @classmethod
     def from_angle(cls, angle_rad: float) -> Vector2:
