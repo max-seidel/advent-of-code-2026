@@ -4,7 +4,21 @@ from typing import Any
 
 
 def solve(input_data: str) -> Any:
-    return 0
+    lines = input_data.splitlines()
+    seed = lines[0].split()[1]
+    pw_start = int(lines[1].split()[-1])
+    pw_len = int(lines[2].split()[-1])
+    pw_end = pw_start + pw_len
+    
+    seed_extended = str(seed)
+    i = 1
+    while len(seed_extended) < pw_end:
+        extend = seed_extended[i-1:2*i-1]
+        # print(i, extend)
+        seed_extended += extend[::-1]
+        i += 1
+    
+    return seed_extended[pw_start-1:pw_end-1]
 
 
 def main() -> None:

@@ -1,8 +1,10 @@
 from __future__ import annotations
+import sys
 
 from collections.abc import Callable, Iterator
 from typing import Literal, overload
-from vector import Vector2
+sys.path.append("..")
+from lib.vector import Vector2
 
 EdgeMode = Literal["none", "extend", "wrap"]
 
@@ -138,4 +140,4 @@ class Grid[T]:
         return f"Grid(rows={self.rows}, cols={self.cols})"
 
     def __str__(self) -> str:
-        return "\n".join(", ".join(str(cell) for cell in row) for row in self.grid)
+        return "\n".join("".join(str(cell) for cell in row) for row in self.grid)
